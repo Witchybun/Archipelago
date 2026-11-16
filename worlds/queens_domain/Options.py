@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import ClassVar, Protocol
 
 from Options import Choice, Toggle, DeathLink, PerGameCommonOptions, Range, OptionSet, OptionDict
+from worlds.queens_domain.data.items import default_filler_weights
 
 
 class QueensDomainOption(Protocol):
@@ -51,6 +52,18 @@ class IncludeRustedShortSword(Toggle):
     display_name = "Include Rusted Short Sword"
 
 
+class GagisMeals(Choice):
+    """Shuffles the food items in the game.
+    Vanilla: Keeps vanilla placement.
+    Shuffled: The food is shuffled amongst each other.
+    Anywhere: The food can be found in any game."""
+    internal_name = "gagis_meals"
+    display_name = "Shuffle Gagi's Meals"
+    option_vanilla = 0
+    option_shuffled = 1
+    option_anywhere = 2
+    default = 0
+
 class Filler(OptionDict):
     """Lets you decide which filler are added to the game and their weights.  If the set is empty or all values are zero,
     Silver and Deep Knowledge will be forced included with weights of 1. Amount received in game is a random value between 1~5, favoring 1~2.
@@ -74,7 +87,7 @@ class FillerLocalPercent(Range):
     range_end = 98
     default = 0
 
-
+# It seems a bit silly but yes, you need to add the above to this in order for it to actually be referenced.
 @dataclass
 class QueensDomainOptions(PerGameCommonOptions):
     goal: Goal
@@ -82,5 +95,6 @@ class QueensDomainOptions(PerGameCommonOptions):
     logical_cestus: LogicalCestus
     logical_thrust: LogicalThrust
     include_rusted: IncludeRustedShortSword
+    gagis_meals: GagisMeals
     filler: Filler
     filler_local_percent: FillerLocalPercent

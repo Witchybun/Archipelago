@@ -6,6 +6,7 @@ from BaseClasses import Item, Tutorial, Location, Entrance, ItemClassification, 
 from Utils import visualize_regions
 from worlds.AutoWorld import WebWorld, World
 from worlds.queens_domain.Options import QueensDomainOptions
+from worlds.queens_domain.data.locations import event_locations
 
 logger = logging.getLogger()
 
@@ -169,6 +170,8 @@ class QueensDomainWorld(World):
 
         self.multiworld.regions.extend(world_regions.values())
 
+        self.setup_event_locations()
+
         if self.options.ending == self.options.ending.option_ending_b:
             ending_region = self.get_region(LunacidRegion.labyrinth_of_ash)
         elif self.options.ending != self.options.ending.option_any_ending:
@@ -192,6 +195,12 @@ class QueensDomainWorld(World):
         ending_region.locations.append(victory)
 
         self.set_completion_rule(Has(Victory.victory))
+
+    def setup_event_locations(self):
+        for region in event_locations:
+            given_region = self.get_region(region)
+            for location in event_locations[region]:
+                given_region.add_event(location.name, location.forced_off_item, show_in_spoiler=True)
 
     # Can un-comment the method to generate a .puml to see regions better when you generate.
     #def connect_entrances(self) -> None:

@@ -4,11 +4,14 @@ class HeldWeapon:
     #cestus = "Cestus"
     #ancient_short_sword = "Ancient Short Sword"
     black_diamond_claw = "Black Diamond Claw"
-    holy_sword_endu = "Holy Sword Endu"
+    holy_sword_endu = "Progressive Holy Sword"
     trident = "Trident"
 
 class Throwable:
+    dagger = "Throwing Dagger"
     chakram = "Chakram"
+    strange_stone_block = "Strange Stone Block"
+    all_throwables = [dagger, chakram, strange_stone_block]
 
 class Accessories:
     mask_of_second_sight = "Mask of Second Sight"
@@ -31,6 +34,9 @@ class KeyItem:
     umbada_lost_key = "Umbada's Lost Merchandise Key"
     orange_ocre_seal_breaker = "Orange Ocre Seal Breaker"
 
+class DuckFigurine:
+    stone = "Stone Duck Figurine"
+
 class Food:
     roasted_poultry = "Roasted Poultry"
     broiled_meat = "Broiled Meat"
@@ -38,8 +44,19 @@ class Food:
     baked_lobster = "Baked Lobster"
     steamed_clams = "Steamed Clams"
     supreme_pizza = "Supreme Pizza"
-    stone_duck_figurine = "Stone Duck Figurine"
-    silver_duck_figurine = "Stone Duck Figurine"
-    golden_duck_figurine = "Stone Duck Figurine"
-    mechanical_duck_figurine = "Stone Duck Figurine"
-    ancient_duck_figurine = "Stone Duck Figurine"
+
+class Figurine:
+    stone = "Stone Duck Figurine"
+    silver = "Stone Duck Figurine"
+    golden = "Stone Duck Figurine"
+    mechanical = "Stone Duck Figurine"
+    ancient = "Stone Duck Figurine"
+    figurines = [stone, silver, golden, mechanical, ancient]
+
+class UsableItem:
+    dried_herbs = "Dried Herbs"
+
+class EventItem:
+    verdant_altar = "Verdant Hollow Wing Altar Activated"
+    mausoleum_lobby_switch = "Mausoleum Switch to Open Front Door"
+    neasied_wing_gate_switch = "Opened Neasied Blue Tower Gate from Other Side"
