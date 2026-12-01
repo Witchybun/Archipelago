@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from typing import List
 
 from BaseClasses import ItemClassification
-from worlds.queens_domain.strings.items import UsableItem, HeldWeapon, Throwable, KeyItem, Food
+from worlds.queens_domain.strings.items import MainWeapon, Throwable, KeyItem, Food, Consumable
 
 
 # Makes a class we can readily use later when making actual AP items
@@ -29,23 +29,22 @@ def create_item(code: int, name: str, classification: ItemClassification):
 # Not bad to break these up for reference when building items etc
 
 # Can make the starting numbers anything though this is just useful to shift the values around later if you need to make more room.
+# Note that ultimately this system is used for the total directory, ID numbering and item classification;
+# actual item inclusion is based on location data.
 usable_item_start = 0
 usable_items = [
-    create_item(usable_item_start + 1, UsableItem.dried_herbs, ItemClassification.filler),
+    create_item(usable_item_start + 1, Consumable.dried_herb, ItemClassification.filler),
+    create_item(usable_item_start + 2, Consumable.elixir, ItemClassification.filler),
+    create_item(usable_item_start + 3, Consumable.roasted_ojum, ItemClassification.filler),
 ]
 
 held_weapon_start = 50
 held_base_weapons = [
-    create_item(held_weapon_start + 1, HeldWeapon.holy_sword_endu, ItemClassification.progression),
-    create_item(held_weapon_start + 2, HeldWeapon.pandora_blade, ItemClassification.useful),  # You can define these later as progression when making them.
-]
-
-held_evolved_weapons = [
-
-]
-
-held_store_weapons = [
-
+    create_item(held_weapon_start + 1, MainWeapon.holy_sword_endu, ItemClassification.progression),
+    create_item(held_weapon_start + 2, MainWeapon.pandora_blade, ItemClassification.useful),  # You can define these later as progression when making them.
+    create_item(held_weapon_start + 3, MainWeapon.rusted_short_sword, ItemClassification.progression),
+    create_item(held_weapon_start + 4, MainWeapon.rusted_spear, ItemClassification.useful),
+    create_item(held_weapon_start + 5, MainWeapon.azure_torch, ItemClassification.progression),
 ]
 
 throwing_weapon_start = 100
@@ -55,20 +54,18 @@ throwing_weapons = [
     create_item(throwing_weapon_start + 3, Throwable.strange_stone_block, ItemClassification.progression),
 ]
 
-store_throwing_weapons = [
-
-]
-
 key_item_start = 150
 key_items = [
     # IMO, don't make this an actual item, give the player it automatically when given an above throwable.  Its here if you still want that.
-    # create_item(key_item_start + 1, KeyItem.dagger_belt, ItemClassification.progression),
+    create_item(key_item_start + 1, KeyItem.dagger_belt, ItemClassification.progression),
     create_item(key_item_start + 2, KeyItem.endu_shrine_key, ItemClassification.progression),
 ]
 
 food_start = 200
 food_items = [
     create_item(food_start + 1, Food.broiled_meat, ItemClassification.useful),
+    create_item(food_start + 2, Food.grilled_fish, ItemClassification.useful),
+    create_item(food_start + 3, Food.meal_ticket, ItemClassification.progression),
 ]
 
 

@@ -1,4 +1,31 @@
-class HeldWeapon:
+class ItemType:
+    mandatory = "Mandatory"
+    main_weapon = "Main Weapons"
+    throwable = "Throwables"
+    accessory = "Accessories"
+    consumable = "Consumables"
+    reusable = "Reusable Items"
+    money = "Money"
+    duck = "Duck Figurines"
+    lens = "Lenses"
+    key = "Keys"
+    book = "Books"
+    necklace = "Raider Necklaces"
+    meal_ticket = "Meal Tickets"
+    wind_gem = "Wind Gems"
+    food = "Food"
+    egg = "Eggs"
+    trident = "Tridents"
+    # If you make up a new type just throw it into the list below also.
+    all_types = [main_weapon, throwable, accessory, consumable, reusable, money, key, book, necklace, meal_ticket,
+                 lens, wind_gem, duck, food, egg, trident]
+    # This list is just the above, removing any types that aren't supported yet in the mod.
+    supported_types = [main_weapon, throwable, accessory, consumable, reusable, money, key, book, necklace, meal_ticket,
+                 lens, wind_gem, duck, food, egg, trident]
+
+class MainWeapon:
+    rusted_spear = "Rusted Spear"
+    rusted_short_sword = "Rusted Short Sword"
     pandora_blade = "Pandora Blade"
     iron_first = "Iron Fist"
     #cestus = "Cestus"
@@ -6,6 +33,7 @@ class HeldWeapon:
     black_diamond_claw = "Black Diamond Claw"
     holy_sword_endu = "Progressive Holy Sword"
     trident = "Trident"
+    azure_torch = "Azure Torch"
 
 class Throwable:
     dagger = "Throwing Dagger"
@@ -13,9 +41,22 @@ class Throwable:
     strange_stone_block = "Strange Stone Block"
     all_throwables = [dagger, chakram, strange_stone_block]
 
-class Accessories:
+class Accessory:
     mask_of_second_sight = "Mask of Second Sight"
     flying_mushroom_fossil = "Flying Mushroom Fossil"
+
+class Consumable:
+    dried_herb = "Dried Herb"
+    elixir = "Elixir"
+    roasted_ojum = "Roasted Ojum Lizard"
+
+class Money:
+    ancient_coins = "Ancient Coins"
+
+class ReusableItem:
+    travel_crystal = "Travel Crystal"
+    wing_stone = "Wing Stone"
+    memento_mirror = "Memento Mirror"
 
 class KeyItem:
     dagger_belt = "Dagger Belt"
@@ -44,6 +85,7 @@ class Food:
     baked_lobster = "Baked Lobster"
     steamed_clams = "Steamed Clams"
     supreme_pizza = "Supreme Pizza"
+    meal_ticket = "Meal Ticket"
 
 class Figurine:
     stone = "Stone Duck Figurine"
@@ -53,10 +95,9 @@ class Figurine:
     ancient = "Stone Duck Figurine"
     figurines = [stone, silver, golden, mechanical, ancient]
 
-class UsableItem:
-    dried_herbs = "Dried Herbs"
-
 class EventItem:
+    central_tower_elevator = "Used Central Tower Elevator"
+    blue_flame = "Tower of Knowledge Blue Flame"
     verdant_altar = "Verdant Hollow Wing Altar Activated"
     mausoleum_lobby_switch = "Mausoleum Switch to Open Front Door"
     neasied_wing_gate_switch = "Opened Neasied Blue Tower Gate from Other Side"

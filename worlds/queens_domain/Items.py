@@ -3,8 +3,7 @@ from random import Random
 from typing import Protocol, Union, Dict, List
 
 from BaseClasses import ItemClassification, Item
-from worlds.queens_domain import QueensDomainOptions
-from worlds.queens_domain.data.items import all_items, QueensDomainItemData, held_base_weapons
+from worlds.queens_domain.data.items import all_items, QueensDomainItemData, all_filler_items
 
 logger = logging.getLogger(__name__)
 
@@ -17,44 +16,23 @@ class QueensDomainItemFactory(Protocol):
 item_table = all_items.copy()
 complete_items_by_name = {item.name: item for item in item_table}
 
-def create_items(item_factory: QueensDomainItemFactory, locations_count: int, items_to_exclude: List[Item],
-                 ut_starting_weapon: str, options: QueensDomainOptions,
-                 random: Random) -> (List[Item], List[Item], Item):
+# Currently this just adds only the actual items randomized.
+def create_items(item_factory: QueensDomainItemFactory, item_list: List[str], excluded_items: List[Item], random: Random) -> List[Item]:
     items: List[Item] = []
-    queens_domain_items = create_queens_domain_items(item_factory,  options)
-    for item in items_to_exclude:
-        if item in queens_domain_items:
-            queens_domain_items.remove(item)
-    assert len(
-        queens_domain_items) <= locations_count, (f"There should be at least as many locations [{locations_count}] "
-                                            f"as there are mandatory items [{len(queens_domain_items)}]")
-    items += queens_domain_items
-    if ut_starting_weapon != "":
-        chosen_weapon = ut_starting_weapon
-    else:
-        chosen_weapon = determine_starting_weapon(random, options)
-    starting_weapon_choice = item_factory(chosen_weapon)
-    for item in items:
-        if item.name == starting_weapon_choice.name:
-            items.remove(item)
-            break
-    logger.debug(f"Created {len(queens_domain_items)} unique items")
-    filler_slots = locations_count - len(items)
-    _, local_filler = create_filler(item_factory, options, random, filler_slots, items)
-
-    return items, local_filler, starting_weapon_choice
-
-
-def determine_starting_weapon(random: Random, options: QueensDomainOptions):
-    # Good idea to write up code to pick a random weapon from the game.
-    # I would pick something you could get like, around early Neasied, maybe Obmuer can also be included a bit.
-    # Options can make it so if other weapons are included due to settings you can pick those also.
-    return held_base_weapons[0]
-
-
-def create_queens_domain_items(item_factory: QueensDomainItemFactory, options: QueensDomainOptions) -> List[Item]:
-    items = []
+    list_copy = item_list.copy()
+    excluded_count = 0
+    for excluded_item in excluded_items:
+        if excluded_item.name in list_copy:
+            list_copy.remove(excluded_item.name)
+            excluded_count += 1
+    for item in item_list:
+        items.append(item_factory(item))
+    create_filler(item_factory, items, excluded_count, random)
     return items
 
-def create_filler (item_factory: QueensDomainItemFactory, options: QueensDomainOptions, random: Random, filler_slots: int, items: List[Item]):
+# If you start inventory and remove from the item pool, replace with filler.
+def create_filler (item_factory: QueensDomainItemFactory, items: List[Item], filler_count: int, random: Random) -> List[Item]:
+    for _ in range(filler_count):
+        random_filler = random.choice(all_filler_items)
+        items.append(item_factory(random_filler))
     return items

@@ -1,12 +1,19 @@
 import logging
 from random import Random
-from typing import List, Dict, Any, ClassVar
+from typing import List, Dict, Any, ClassVar, Iterable, Tuple
 
-from BaseClasses import Item, Tutorial, Location, Entrance, ItemClassification, MultiWorld
+from BaseClasses import Item, Tutorial, Location, Entrance, ItemClassification, MultiWorld, Region
 from Utils import visualize_regions
+from rule_builder.rules import Has
 from worlds.AutoWorld import WebWorld, World
+from worlds.queens_domain.Items import create_items, complete_items_by_name, item_table
+from worlds.queens_domain.Locations import create_locations_and_rough_item_list, location_table
 from worlds.queens_domain.Options import QueensDomainOptions
-from worlds.queens_domain.data.locations import event_locations
+from worlds.queens_domain.Regions import create_regions
+from worlds.queens_domain.Rules import QueensDomainRules
+from worlds.queens_domain.data.items import all_filler_items
+from worlds.queens_domain.data.locations import event_locations, QueensDomainLocation
+from worlds.queens_domain.strings.regions_entrances import ObmuerTempleRegion
 
 logger = logging.getLogger()
 
@@ -48,18 +55,7 @@ class QueensDomainWorld(World):
     options_dataclass = QueensDomainOptions
     options: QueensDomainOptions
     starting_weapon: QueensDomainItem
-    level = 0
-    local_alchemy: List[Item] = []
-    local_filler: List[Item] = []
-    locations_for_filler: List[Location] = []
-    weapon_elements: Dict[str, str] = {}
-    world_entrances = dict[str, Entrance]
-    randomized_entrances: Dict[str, str] = {}
-    enemy_random_data: Dict[str, List[str]]
-    enemy_regions: Dict[str, List[str]]
-    custom_class_name: str
-    custom_class_description: str
-    custom_class_stats: Dict[str, int]
+    rough_item_list: List[str]
     web = QueensDomainWeb()
     logger = logging.getLogger()
     explicit_indirect_conditions = True
@@ -101,67 +97,23 @@ class QueensDomainWorld(World):
         QueensDomainRules(self).set_queens_domain_rules()
 
     def create_items(self):
-        locations_count = len([location
-                               for location in self.get_locations() if location.item is None]) - 1
-        if self.options.etnas_pupil and self.options.dropsanity == self.options.dropsanity.option_randomized:
-            locations_count -= 80
-        if self.options.starting_area == self.options.starting_area.option_tomb:
-            locations_count -= 1
         excluded_items = self.multiworld.precollected_items[self.player]
         slot_data = getattr(self.multiworld, "re_gen_passthrough", {}).get("Queen's Domain")
-        if slot_data:
-            ut_starting_weapon = slot_data["starting_weapon"]
-        else:
-            ut_starting_weapon = ""
-        if not self.weapon_elements:
-            self.weapon_elements = determine_weapon_elements(self.options, self.random)
-        (potential_pool, self.local_filler, starting_weapon_choice) = create_items(self.create_item, locations_count, excluded_items,
-                                                                                   self.weapon_elements, self.rolled_month, self.level, ut_starting_weapon, self.options,
-                                                                                   self.random)
-        self.starting_weapon = starting_weapon_choice
-        if potential_pool.count(self.starting_weapon) > 1:
-            potential_pool.remove(self.starting_weapon)
-
-        # There's a weird edge case where very rarely there's one more item in the pool than there should be.
-        all_items = potential_pool + self.local_filler + self.local_alchemy + [self.starting_weapon]
-        if len(set(self.get_locations())) < len(all_items):
-            random_filler = [item for item in potential_pool if item.classification == 0]
-            potential_pool.remove(random_filler)
+        potential_pool = create_items(self.create_item, self.rough_item_list, excluded_items, self.random)
 
         self.multiworld.itempool += potential_pool
-
-        starting_location = self.get_location(BaseLocation.wings_rest_crystal_shard)
-
-        starting_location.place_locked_item(self.starting_weapon)
-        if self.options.starting_area == self.options.starting_area.option_tomb:
-            lamp = self.create_item(UniqueItem.oil_lantern, ItemClassification.progression | ItemClassification.useful)
-            bony_friend = self.get_location(BaseLocation.wings_rest_clives_gift)
-            bony_friend.place_locked_item(lamp)
-
-        if self.options.etnas_pupil and self.options.dropsanity == self.options.dropsanity.option_randomized:
-            alchemy_items = []
-            for _ in range(5):  # make sure there's enough of them to go around
-                for alchemy_item in Alchemy.necessary_alchemy_items:
-                    alchemy_items.append(Item(alchemy_item, ItemClassification.progression | ItemClassification.useful,
-                                              self.item_name_to_id[alchemy_item], self.player))
-            self.local_alchemy = alchemy_items
-
-        if self.multiworld.players == 1:
-            self.multiworld.itempool += self.local_filler
 
     def create_regions(self):
         multiworld = self.multiworld
         player = self.player
-        starting_area = self.options.starting_area.current_key
 
         def create_region(region_name: str, exits: Iterable[str]) -> Region:
-            lunacid_region = Region(region_name, player, multiworld)
-            lunacid_region.exits = [Entrance(player, exit_name, lunacid_region) for exit_name in exits]
-            return lunacid_region
+            domain_region = Region(region_name, player, multiworld)
+            domain_region.exits = [Entrance(player, exit_name, domain_region) for exit_name in exits]
+            return domain_region
 
-        world_regions, world_entrances = create_regions(starting_area, create_region, multiworld)
-        self.world_entrances = world_entrances
-        locations = create_locations(self.options, self.rolled_month, self.level)
+        world_regions, world_entrances = create_regions(create_region, multiworld)
+        locations, evented_locations, self.rough_item_list = create_locations_and_rough_item_list(self.options)
         for location in locations:
             name = location.name
             location_id = location.location_id
@@ -170,37 +122,23 @@ class QueensDomainWorld(World):
 
         self.multiworld.regions.extend(world_regions.values())
 
-        self.setup_event_locations()
+        self.setup_event_locations(evented_locations)
+        # For now victory is getting to the raiders, just to show it generates.
+        test_victory_region = self.get_region(ObmuerTempleRegion.raider_base)
+        victory = Location(player, "Reach Obmuer Temple", None, test_victory_region)
+        victory.place_locked_item(self.create_event("Victory"))
+        test_victory_region.locations.append(victory)
+        self.set_completion_rule(Has("Victory"))
 
-        if self.options.ending == self.options.ending.option_ending_b:
-            ending_region = self.get_region(LunacidRegion.labyrinth_of_ash)
-        elif self.options.ending != self.options.ending.option_any_ending:
-            ending_region = self.get_region(LunacidRegion.grave_of_the_sleeper)
-        else:
-            ending_region = self.get_region(LunacidRegion.grave_of_the_sleeper)
-        grotto_region = self.get_region(LunacidRegion.boiling_grotto)
-
-        hicket = Location(player, "Free Sir Hicket", None, grotto_region)
-        hicket.place_locked_item(self.create_event("Sir Hicket's Freedom from Armor"))
-        if self.options.ending == self.options.ending.option_ending_cd:
-            victory = Location(player, Endings.look_into_abyss, None, ending_region)
-        elif self.options.ending == self.options.ending.option_ending_b:
-            victory = Location(player, Endings.open_door, None, ending_region)
-        elif (self.options.ending == self.options.ending.option_ending_a
-              or self.options.ending == self.options.ending.option_ending_e):
-            victory = Location(player, Endings.wake_dreamer, None, ending_region)
-        else:
-            victory = Location(player, "The Dreamer or the Door", None, ending_region)
-        victory.place_locked_item(self.create_event(Victory.victory))
-        ending_region.locations.append(victory)
-
-        self.set_completion_rule(Has(Victory.victory))
-
-    def setup_event_locations(self):
+    def setup_event_locations(self, evented_locations: Dict[str, List[QueensDomainLocation]]):
         for region in event_locations:
             given_region = self.get_region(region)
             for location in event_locations[region]:
-                given_region.add_event(location.name, location.forced_off_item, show_in_spoiler=True)
+                given_region.add_event(location.name, location.original_item, show_in_spoiler=True)
+        for region in evented_locations:
+            given_region = self.get_region(region)
+            for location in evented_locations[region]:
+                given_region.add_event(location.name, location.original_item)
 
     # Can un-comment the method to generate a .puml to see regions better when you generate.
     #def connect_entrances(self) -> None:
@@ -212,58 +150,13 @@ class QueensDomainWorld(World):
         player = self.player
         visualize_regions(multiworld.get_region("Menu", player), f"{multiworld.get_out_file_name_base(player)}.puml", show_locations=False)
 
-    def pre_fill(self) -> None:
-        if len(self.local_filler) > 0:
-            sphere_one_locations = [location for location in self.multiworld.get_reachable_locations(CollectionState(self.multiworld), self.player) if
-                                    location.item is None]
-            necessary_locations = set(self.random.sample(sphere_one_locations, 3))
-            good_locations_to_fill = [location for location in self.multiworld.get_unfilled_locations(self.player)
-                                      if location not in necessary_locations and location.name not in self.options.priority_locations]
-            self.locations_for_filler = good_locations_to_fill
-
-    @classmethod
-    def stage_pre_fill(cls, multiworld: MultiWorld) -> None:
-        queens_domain_fill_worlds: List[QueensDomainWorld] = [world for world in multiworld.get_game_worlds("Lunacid")
-                                                   if world.options.filler_local_percent.value > 0]
-        if not queens_domain_fill_worlds:
-            return
-        if multiworld.players > 1:
-            for world in queens_domain_fill_worlds:
-                if world.options.filler_local_percent > 0:
-                    world.random.shuffle(world.locations_for_filler)
-                    for item in world.local_filler:
-                        world.locations_for_filler.pop().place_locked_item(item)
-
-    def get_pre_fill_items(self) -> List["Item"]:
-        pre_fill_items = []
-        pre_fill_items.extend(self.local_alchemy)
-        pre_fill_items.extend(self.local_filler)
-        return pre_fill_items
-
     def fill_slot_data(self) -> Dict[str, Any]:
         item_spots = self.important_item_locations()
         slot_data = {
             "ut_seed": self.seed,
             "seed": self.random.randrange(1000000000),  # Seed should be max 9 digits
-            "client_version": "1.1.2",
-            "rolled_month": self.rolled_month,
-            "starting_weapon": self.starting_weapon.name,
-            "elements": self.weapon_elements,
-            "created_class_name": self.custom_class_name,
-            "created_class_description": self.custom_class_description,
-            "created_class_stats": self.custom_class_stats,
-            "enemy_placement": self.enemy_random_data,
-            "item_spots": item_spots,
-            "enemy_regions": self.enemy_regions,
-            "force_no_exp": self.options.challenges == self.options.challenges.option_exp,
-            "entrances": self.randomized_entrances,
-            **self.options.as_dict("ending", "entrance_randomization",
-                                   "required_strange_coin", "enemy_randomization", "shopsanity", "dropsanity",
-                                   "quenchsanity", "etnas_pupil", "switch_locks", "door_locks", "random_elements",
-                                   "secret_door_lock", "death_link", "starting_class",
-                                   "starting_area", "levelsanity", "bookworm",
-                                   "grasssanity", "breakables", "total_strange_coin", "random_equip_stats", "silver_link",
-                                   "challenges", "tricks_and_glitches"),
+            "client_version": "0.0.1",
+            "randomized_objects": self.options.randomized_objects,
         }
 
         return slot_data

@@ -6,7 +6,8 @@ from typing import Dict, List, TYPE_CHECKING, Any, override
 from NetUtils import JSONMessagePart
 from rule_builder.options import OptionFilter
 from rule_builder.rules import False_, True_, Rule, HasAll, HasAny, CanReachRegion, Has, CanReachLocation
-from .strings.items import HeldWeapon, KeyItem, Throwable, Accessories, Figurine, EventItem
+from .strings.items import MainWeapon, KeyItem, Throwable, Accessory, Figurine, EventItem
+from .strings.locations import NeasiedLocation
 from .strings.regions_entrances import NeasiedEntrance, WingAltarEntrance
 
 if TYPE_CHECKING:
@@ -33,22 +34,21 @@ class QueensDomainRules:
             NeasiedEntrance.main_lower_to_shop: HasAny(Figurine.figurines),
             NeasiedEntrance.main_to_sanctuary: Has(KeyItem.endu_shrine_key),
             NeasiedEntrance.main_lower_to_tomb: HasAny(Throwable.all_throwables), # Is this true?  Can a grenade hit the button?
-            NeasiedEntrance.main_lower_to_central_blue: self.HasDashCount(1), # These rules could be expanded with better rules for Pandora Blade and others.
+            NeasiedEntrance.main_lower_to_central_blue: self.HasDashCount(1) | Has(EventItem.central_tower_elevator), # These rules could be expanded with better rules for Pandora Blade and others.
             NeasiedEntrance.main_lower_to_tower_path: self.HasDashCount(1),
             NeasiedEntrance.main_lower_to_mausoleum: Has(EventItem.mausoleum_lobby_switch), # Made up stand-in item.  Can be made real later.
             NeasiedEntrance.central_blue_to_warp: Has(EventItem.neasied_wing_gate_switch),
             NeasiedEntrance.central_blue_to_lower_graveyard: self.HasDashCount(1),
             NeasiedEntrance.lower_graveyard_to_middle_graveyard: self.HasDashCount(1),
             NeasiedEntrance.lower_graveyard_to_egg: self.HasDashCount(1),
-            NeasiedEntrance.middle_graveyard_to_higher_graveyard: Has(Accessories.flying_mushroom_fossil),
+            NeasiedEntrance.middle_graveyard_to_higher_graveyard: Has(Accessory.flying_mushroom_fossil),
             NeasiedEntrance.main_lower_to_raider_base: self.HasDashCount(2),
-            NeasiedEntrance.upper_graveyard_to_bridge: Has(Accessories.flying_mushroom_fossil),
+            NeasiedEntrance.upper_graveyard_to_bridge: Has(Accessory.flying_mushroom_fossil),
             NeasiedEntrance.bridge_to_mausoleum_roof: self.HasDashCount(2),
             NeasiedEntrance.bridge_to_tower: self.HasDashCount(3),
         }
 
         self.location_rules = {
-
         }
 
     def can_break_wall(self):
@@ -71,7 +71,7 @@ class QueensDomainRules:
 
             @override
             def _evaluate(self, state: CollectionState) -> bool:
-                dashes = state.count(HeldWeapon.holy_sword_endu, self.player)
+                dashes = state.count(MainWeapon.holy_sword_endu, self.player)
                 if self.dash_count < dashes:
                     return False
                 return True
@@ -80,7 +80,7 @@ class QueensDomainRules:
             @override
             def item_dependencies(self) -> dict[str, set[int]]:
                 item_lookup = {
-                    HeldWeapon.holy_sword_endu: {id(self)},
+                    MainWeapon.holy_sword_endu: {id(self)},
                     KeyItem.wind_gem: {id(self)},
                 }
                 return item_lookup

@@ -3,6 +3,7 @@ from typing import ClassVar, Protocol
 
 from Options import Choice, Toggle, DeathLink, PerGameCommonOptions, Range, OptionSet, OptionDict
 from worlds.queens_domain.data.items import default_filler_weights
+from worlds.queens_domain.strings.items import ItemType
 
 
 class QueensDomainOption(Protocol):
@@ -21,6 +22,31 @@ class Goal(OptionSet):
     display_name = "Goal"
     valid_keys = ["Lose to Queen Siraatsu", "Seal Queen Siraatsu", "Destroy Siphena", "Eat Siphena", "Get Stickbugged"]
     default = ["Lose to Queen Siraatsu"]
+
+
+class RandomizedObjects(OptionSet):
+    """Which items in the game will be randomized.  If not included, the locations for these particular items will be vanilla.
+    Note that any items required to normally beat the game are mandatory, and are always randomized (Holy Sword Endu, Wind Gems, etc)
+    Main Weapons: Weapons held in the main hand.
+    Throwables: Throwing items, such as daggers, grenades, etc.
+    Accessories: All accessories worn by the player.
+    Consumables: Healing items (health and statuses).
+    Reusable Items: Items which can be re-used, unlike consumables.
+    Money: Whatever coins exist in the world.
+    Duck Figurines: The figurines usually given after beating certain bosses.
+    Lenses: The lens items attached to the Mask of Second Sight.
+    Keys: Literal keys used to open doors and chests.
+    Books: Books scattered about the game.
+    Raider Necklaces: Necklaces found on raider bodies.
+    Meal Tickets: Tickets given for finding food items in the world.
+    Wind Gems: Gems socketed into the Holy Sword Endu.  The Storm Gem is included.
+    Food: Food items consumed for stats.  Includes the Supreme Pizzas.
+    Eggs: The hidden eggs throughout the world.
+    Tridents: The trident items.  Includes the result of breaking the Trident spear though not the weapon itself."""
+    internal_name = "randomized_objects"
+    display_name = "Randomized Objects"
+    valid_keys = ItemType.all_types
+    default = ItemType.all_types
 
 
 class RequiredSkulls(Range):
@@ -51,50 +77,12 @@ class IncludeRustedShortSword(Toggle):
     internal_name = "include_rusted"
     display_name = "Include Rusted Short Sword"
 
-
-class GagisMeals(Choice):
-    """Shuffles the food items in the game.
-    Vanilla: Keeps vanilla placement.
-    Shuffled: The food is shuffled amongst each other.
-    Anywhere: The food can be found in any game."""
-    internal_name = "gagis_meals"
-    display_name = "Shuffle Gagi's Meals"
-    option_vanilla = 0
-    option_shuffled = 1
-    option_anywhere = 2
-    default = 0
-
-class Filler(OptionDict):
-    """Lets you decide which filler are added to the game and their weights.  If the set is empty or all values are zero,
-    Silver and Deep Knowledge will be forced included with weights of 1. Amount received in game is a random value between 1~5, favoring 1~2.
-    Most filler is self-explanatory save the following:
-    Deep Knowledge: You get 1 level.
-    Weight of the Dream (Nothing): Is a nothing item.  Useful if you feel like other items make the game too easy.
-    Demi's Gift for a Stranger: Attempts to give a random player a random gift.  If it fails or is a solo game, does nothing."""
-
-    internal_name = "filler"
-    display_name = "Filler"
-    valid_keys = [item for item in default_filler_weights]
-    default = default_filler_weights
-
-
-class FillerLocalPercent(Range):
-    """How much of filler is forced local?  Helpful when you don't want to fill the multiworld with your own junk but its fine if some of it bleeds out.
-    Note that 0% just means none of it is *forced* to be local, not that it is all non-local."""
-    internal_name = "filler_local_percent"
-    display_name = "Filler Local Percent"
-    range_start = 0
-    range_end = 98
-    default = 0
-
 # It seems a bit silly but yes, you need to add the above to this in order for it to actually be referenced.
 @dataclass
 class QueensDomainOptions(PerGameCommonOptions):
     goal: Goal
+    randomized_objects: RandomizedObjects
     required_skulls: RequiredSkulls
     logical_cestus: LogicalCestus
     logical_thrust: LogicalThrust
     include_rusted: IncludeRustedShortSword
-    gagis_meals: GagisMeals
-    filler: Filler
-    filler_local_percent: FillerLocalPercent
