@@ -64,6 +64,7 @@ class NeasiedEntrance:
     middle_graveyard_to_higher_graveyard = "Isle of Neasied - Fly to Higher Graveyard Area"
     middle_graveyard_to_mossy_golem = "Isle of Neasied - Cross Wall to Mossy Golem Spot"
     middle_graveyard_to_lower_graveyard = "Isle of Neasied - Fall to Lower Graveyard Area"
+    middle_graveyard_to_blue_flame_tower = "Isle of Neasied - Dash Twice to Blue Flame Tower"
 
     upper_graveyard_to_middle_graveyard = "Isle of Neasied - Fall to Middle Graveyard Area"
     upper_graveyard_to_bridge = "Isle of Neasied - Fly to Upper Left Mausoleum Bridge"

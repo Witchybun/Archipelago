@@ -6,10 +6,10 @@ from BaseClasses import Item, Tutorial, Location, Entrance, ItemClassification, 
 from Utils import visualize_regions
 from rule_builder.rules import Has
 from worlds.AutoWorld import WebWorld, World
+from worlds.queens_domain.Options import QueensDomainOptions
 from worlds.queens_domain.Items import create_items, complete_items_by_name, item_table
 from worlds.queens_domain.Locations import create_locations_and_rough_item_list, location_table
-from worlds.queens_domain.Options import QueensDomainOptions
-from worlds.queens_domain.Regions import create_regions
+from worlds.queens_domain.Regions import create_regions, EntranceData
 from worlds.queens_domain.Rules import QueensDomainRules
 from worlds.queens_domain.data.items import all_filler_items
 from worlds.queens_domain.data.locations import event_locations, QueensDomainLocation
@@ -107,9 +107,10 @@ class QueensDomainWorld(World):
         multiworld = self.multiworld
         player = self.player
 
-        def create_region(region_name: str, exits: Iterable[str]) -> Region:
+        def create_region(region_name: str, exits: List[EntranceData]) -> Region:
             domain_region = Region(region_name, player, multiworld)
-            domain_region.exits = [Entrance(player, exit_name, domain_region) for exit_name in exits]
+            true_exits = [entrance.entrance_name for entrance in exits]
+            domain_region.exits = [Entrance(player, true_exit, domain_region) for true_exit in true_exits]
             return domain_region
 
         world_regions, world_entrances = create_regions(create_region, multiworld)
@@ -151,12 +152,11 @@ class QueensDomainWorld(World):
         visualize_regions(multiworld.get_region("Menu", player), f"{multiworld.get_out_file_name_base(player)}.puml", show_locations=False)
 
     def fill_slot_data(self) -> Dict[str, Any]:
-        item_spots = self.important_item_locations()
         slot_data = {
             "ut_seed": self.seed,
             "seed": self.random.randrange(1000000000),  # Seed should be max 9 digits
             "client_version": "0.0.1",
-            "randomized_objects": self.options.randomized_objects,
+            "randomized_objects": self.options.randomized_objects.value,
         }
 
         return slot_data

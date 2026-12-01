@@ -89,12 +89,15 @@ queens_domain_regions = [
         EntranceData(NeasiedEntrance.lower_graveyard_to_egg, NeasiedRegion.orbewa_egg_bridge),
     ]),
     RegionData(NeasiedRegion.orbewa_egg_bridge),
+    RegionData(NeasiedRegion.graveyard_boss),
     RegionData(NeasiedRegion.middle_graveyard, [
         EntranceData(NeasiedEntrance.middle_graveyard_to_mossy_golem, NeasiedRegion.mossy_golem_cliff),
         EntranceData(NeasiedEntrance.middle_graveyard_to_higher_graveyard, NeasiedRegion.upper_graveyard),
         EntranceData(NeasiedEntrance.middle_graveyard_to_lower_graveyard, NeasiedRegion.lower_graveyard),
+        EntranceData(NeasiedEntrance.middle_graveyard_to_blue_flame_tower, NeasiedRegion.graveyard_blue_flame_tower),
     ]),
     RegionData(NeasiedRegion.mossy_golem_cliff),
+    RegionData(NeasiedRegion.graveyard_blue_flame_tower),
     RegionData(NeasiedRegion.upper_graveyard, [
         EntranceData(NeasiedEntrance.upper_graveyard_to_bridge, NeasiedRegion.upper_left_mausoleum_bridge),
         EntranceData(NeasiedEntrance.upper_graveyard_to_middle_graveyard, NeasiedRegion.middle_graveyard),
@@ -106,6 +109,7 @@ queens_domain_regions = [
         EntranceData(NeasiedEntrance.bridge_to_plateau_hole, NeasiedRegion.plateau_well),
         EntranceData(NeasiedEntrance.bridge_to_mechanical_spiders, DeimpoMausoleumRegion.mechanical_spider_pit),
     ]),
+    RegionData(NeasiedRegion.plateau_well),
     RegionData(NeasiedRegion.mausoleum_roof, [
        EntranceData(NeasiedEntrance.roof_to_mechanical_house, NeasiedRegion.mechanical_house_archipelago),
         EntranceData(NeasiedEntrance.roof_to_duck, NeasiedRegion.duck_island),

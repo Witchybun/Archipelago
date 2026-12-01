@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from typing import List
 
 from BaseClasses import ItemClassification
-from worlds.queens_domain.strings.items import MainWeapon, Throwable, KeyItem, Food, Consumable
+from worlds.queens_domain.strings.items import MainWeapon, Throwable, KeyItem, Food, Consumable, DuckFigurine, Money
 
 
 # Makes a class we can readily use later when making actual AP items
@@ -36,6 +36,7 @@ usable_items = [
     create_item(usable_item_start + 1, Consumable.dried_herb, ItemClassification.filler),
     create_item(usable_item_start + 2, Consumable.elixir, ItemClassification.filler),
     create_item(usable_item_start + 3, Consumable.roasted_ojum, ItemClassification.filler),
+    create_item(usable_item_start + 4, Money.ancient_coins, ItemClassification.filler),
 ]
 
 held_weapon_start = 50
@@ -59,6 +60,7 @@ key_items = [
     # IMO, don't make this an actual item, give the player it automatically when given an above throwable.  Its here if you still want that.
     create_item(key_item_start + 1, KeyItem.dagger_belt, ItemClassification.progression),
     create_item(key_item_start + 2, KeyItem.endu_shrine_key, ItemClassification.progression),
+    create_item(key_item_start + 3, DuckFigurine.stone, ItemClassification.progression),
 ]
 
 food_start = 200

@@ -21,7 +21,7 @@ all_locations = []
 
 
 # Some locations vary on multiple regions, so we default to Hollow Basin first.
-def create_location(location_id: Optional[int], name: str, item_type: str = "", region: str = NeasiedRegion.starting_soldier_camp, original_item: str = ""):
+def create_location(location_id: Optional[int], name: str, region: str = NeasiedRegion.starting_soldier_camp, item_type: str = "", original_item: str = ""):
     location = QueensDomainLocation(location_id, name, region, original_item, item_type)
     if location_id is not None:
         all_locations.append(location)
@@ -62,7 +62,7 @@ isle_of_neasied_locations = [
     create_location(neasied_start + 25, NeasiedLocation.dried_herbs_lower_3, NeasiedRegion.main_lower_area, ItemType.consumable, original_item=Consumable.dried_herb),
     create_location(neasied_start + 26, NeasiedLocation.dried_herbs_lower_4, NeasiedRegion.main_lower_area, ItemType.consumable, original_item=Consumable.dried_herb),
     create_location(neasied_start + 27, NeasiedLocation.ancient_coin_lower_7, NeasiedRegion.main_lower_area, ItemType.money, original_item=Money.ancient_coins),
-    create_location(neasied_start + 28, NeasiedLocation.wind_gem, NeasiedRegion.middle_graveyard, ItemType.mandatory, original_item=KeyItem.wind_gem),
+    create_location(neasied_start + 28, NeasiedLocation.wind_gem, NeasiedRegion.middle_graveyard, ItemType.mandatory, original_item=MainWeapon.holy_sword_endu),
     create_location(neasied_start + 29, NeasiedLocation.azure_torch, NeasiedRegion.path_to_tower, ItemType.mandatory, original_item=MainWeapon.azure_torch),
 ]
 

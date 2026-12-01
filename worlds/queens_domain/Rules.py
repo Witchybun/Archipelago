@@ -31,19 +31,20 @@ class QueensDomainRules:
             # Isle of Neasied
             NeasiedEntrance.camp_to_main_lower: self.can_break_wall(),
             NeasiedEntrance.camp_to_beach: self.HasDashCount(1),
-            NeasiedEntrance.main_lower_to_shop: HasAny(Figurine.figurines),
+            NeasiedEntrance.main_lower_to_shop: HasAny(*Figurine.figurines),
             NeasiedEntrance.main_to_sanctuary: Has(KeyItem.endu_shrine_key),
-            NeasiedEntrance.main_lower_to_tomb: HasAny(Throwable.all_throwables), # Is this true?  Can a grenade hit the button?
+            NeasiedEntrance.main_lower_to_tomb: HasAny(*Throwable.all_throwables), # Is this true?  Can a grenade hit the button?
             NeasiedEntrance.main_lower_to_central_blue: self.HasDashCount(1) | Has(EventItem.central_tower_elevator), # These rules could be expanded with better rules for Pandora Blade and others.
             NeasiedEntrance.main_lower_to_tower_path: self.HasDashCount(1),
-            NeasiedEntrance.main_lower_to_mausoleum: Has(EventItem.mausoleum_lobby_switch), # Made up stand-in item.  Can be made real later.
+            #NeasiedEntrance.main_lower_to_mausoleum: Has(EventItem.mausoleum_lobby_switch), # Made up stand-in item.  Can be made real later.
             NeasiedEntrance.central_blue_to_warp: Has(EventItem.neasied_wing_gate_switch),
             NeasiedEntrance.central_blue_to_lower_graveyard: self.HasDashCount(1),
             NeasiedEntrance.lower_graveyard_to_middle_graveyard: self.HasDashCount(1),
             NeasiedEntrance.lower_graveyard_to_egg: self.HasDashCount(1),
-            NeasiedEntrance.middle_graveyard_to_higher_graveyard: Has(Accessory.flying_mushroom_fossil),
+            #NeasiedEntrance.middle_graveyard_to_higher_graveyard: Has(Accessory.flying_mushroom_fossil),
+            NeasiedEntrance.middle_graveyard_to_blue_flame_tower: self.HasDashCount(2),
             NeasiedEntrance.main_lower_to_raider_base: self.HasDashCount(2),
-            NeasiedEntrance.upper_graveyard_to_bridge: Has(Accessory.flying_mushroom_fossil),
+            #NeasiedEntrance.upper_graveyard_to_bridge: Has(Accessory.flying_mushroom_fossil),
             NeasiedEntrance.bridge_to_mausoleum_roof: self.HasDashCount(2),
             NeasiedEntrance.bridge_to_tower: self.HasDashCount(3),
         }
@@ -94,7 +95,7 @@ class QueensDomainRules:
                 ]
 
 
-def set_queens_domain_rules(self) -> None:
+    def set_queens_domain_rules(self) -> None:
         multiworld = self.world.multiworld
         for region in multiworld.get_regions(self.player):
             for entrance in region.entrances:
