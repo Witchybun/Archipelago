@@ -61,6 +61,8 @@ def create_base_items(item_factory: FlipwitchItemFactory, options: FlipwitchOpti
             continue
         elif item.name == Upgrade.bewitched_bubble and (options.quest_for_sex == options.quest_for_sex.option_off or options.quest_for_sex == options.quest_for_sex.option_sensei):
             continue
+        elif item.name == QuestItem.fairy_bubble and (options.quest_for_sex == options.quest_for_sex.option_off or options.quest_for_sex == options.quest_for_sex.option_sensei):
+            continue
         elif item.name == Upgrade.health:
             if options.stat_shuffle == options.stat_shuffle.option_false:
                 continue
@@ -167,7 +169,7 @@ def create_quest_items(item_factory: FlipwitchItemFactory, options: FlipwitchOpt
 
 
 def create_warp_items(item_factory: FlipwitchItemFactory, options: FlipwitchOptions, items: List[Item]):
-    if options.crystal_teleports == options.crystal_teleports.option_false:
+    if options.crystal_teleports == options.crystal_teleports.option_off:
         return items
     for item in warp_items:
         if item.name == Warp.area_to_warp[options.starting_area.value]:

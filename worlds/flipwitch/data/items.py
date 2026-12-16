@@ -80,6 +80,7 @@ base_items = [
     create_item(ITEM_CODE_START + base_start_id + 48, Custom.peach_recharge, ItemClassification.filler),
     create_item(ITEM_CODE_START + base_start_id + 49, Upgrade.barrier, ItemClassification.useful),
     create_item(ITEM_CODE_START + base_start_id + 50, Upgrade.peachy_upgrade, ItemClassification.useful),
+    create_item(ITEM_CODE_START + base_start_id + 51, Costume.bunny, ItemClassification.progression | ItemClassification.useful),
 ]
 
 gacha_item_id = 100
@@ -194,7 +195,6 @@ quest_items = [
     create_item(ITEM_CODE_START + quest_item_id + 24, QuestItem.fungal, ItemClassification.progression | ItemClassification.useful),
     create_item(ITEM_CODE_START + quest_item_id + 25, QuestItem.goblin_apartment, ItemClassification.progression | ItemClassification.useful),
     create_item(ITEM_CODE_START + quest_item_id + 26, Custom.sex_experience, ItemClassification.progression_deprioritized),
-    create_item(ITEM_CODE_START + quest_item_id + 27, Costume.bunny, ItemClassification.progression | ItemClassification.useful),
     create_item(ITEM_CODE_START + quest_item_id + 28, Key.abandoned_apartment, ItemClassification.progression | ItemClassification.useful),
 ]
 
@@ -228,6 +228,11 @@ trap_item_id = 300
 trap_items = [
     create_item(ITEM_CODE_START + trap_item_id + 1, Trap.nothing, ItemClassification.trap),
     create_item(ITEM_CODE_START + trap_item_id + 2, Trap.sexual_thoughts, ItemClassification.trap)
+]
+
+honey_item_id = 320
+honey_items = [
+    create_item(ITEM_CODE_START + honey_item_id + 1, )
 ]
 
 

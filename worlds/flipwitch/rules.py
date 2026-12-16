@@ -38,6 +38,9 @@ class FlipwitchRules:
         self.slime_start = False_
         if world.options.starting_area == world.options.starting_area.option_slime_citadel:
             self.slime_start = True_
+        self.goblin_cave_start = False_
+        if world.options.starting_area == world.options.starting_area.option_goblin_cave:
+            self.goblin_cave_start = True_
 
         self.entrance_rules = {
             # Crystal Hub Logic
@@ -62,25 +65,42 @@ class FlipwitchRules:
             WitchyWoodsEntrance.beatrice_hut_to_sex_layer_1: Has(QuestItem.fairy_bubble) & Has(Upgrade.bewitched_bubble),
             WitchyWoodsEntrance.sex_layer_1_to_sex_layer_2: self.can_present_gender("Female"),
             WitchyWoodsEntrance.sex_layer_2_to_sex_layer_3: Has(Upgrade.bewitched_bubble),
-            WitchyWoodsEntrance.double_jump_tutorial_to_attack_tutorial: self.can_roll() | self.can_double_jump() | Has(Upgrade.demon_wings),
+            WitchyWoodsEntrance.double_jump_tutorial_to_attack_tutorial: self.can_bounce_on_honey_type("Witchy Woods") &
+                                                                         (self.can_roll() | self.can_double_jump() | Has(Upgrade.demon_wings)),
+            WitchyWoodsEntrance.drop_down_to_gacha_tutorial: self.can_bounce_on_honey_type("Witchy Woods") | self.can_triple_jump(),
             WitchyWoodsEntrance.double_jump_tutorial_to_male_laser_secret: self.can_present_gender("Male"),
             WitchyWoodsEntrance.gacha_tutorial_to_rundown_house: Has(Key.rundown_house),
             WitchyWoodsEntrance.rundown_house_to_gacha_tutorial: Has(Key.rundown_house),
-            WitchyWoodsEntrance.goblin_camp_start_to_goblin_camp_mid: self.can_double_jump(),
-            WitchyWoodsEntrance.goblin_camp_bottom_to_goblin_camp_mid: self.can_double_jump(),
-            WitchyWoodsEntrance.goblin_camp_bottom_to_ex_bf: Has(QuestItem.goblin_apartment) & Has(Upgrade.peachy_peach),
-            WitchyWoodsEntrance.man_cave_entrance_to_goblin_tower: self.can_double_jump(),
+            WitchyWoodsEntrance.goblin_camp_first_floor_to_eight_dropdown: self.can_climb_on_ladder_type("Witchy Woods"),
+            WitchyWoodsEntrance.goblin_camp_fifth_floor_to_goblin_camp_fourth_floor: self.can_double_jump(),
+            WitchyWoodsEntrance.goblin_camp_fourth_floor_to_goblin_camp_fifth_floor: self.can_triple_jump() | self.can_climb_on_ladder_type("Witchy Woods"),
+            WitchyWoodsEntrance.goblin_camp_third_floor_to_goblin_camp_fourth_floor: self.can_triple_jump() | self.can_bounce_on_honey_type("Witchy Woods"),
+            WitchyWoodsEntrance.goblin_camp_second_floor_to_goblin_camp_third_floor: self.can_double_jump(),
+            WitchyWoodsEntrance.goblin_camp_first_floor_to_goblin_camp_second_floor: self.can_triple_jump() | self.can_bounce_on_honey_type("Witchy Woods"),
+            WitchyWoodsEntrance.goblin_camp_first_floor_to_ex: Has(QuestItem.goblin_apartment) & Has(Upgrade.peachy_peach),
+            WitchyWoodsEntrance.man_cave_entrance_to_goblin_tower: self.can_double_jump() & self.can_bounce_on_honey_type("Witchy Woods"),
+            WitchyWoodsEntrance.man_cave_entrance_to_goblin_stairwell: self.can_climb_on_ladder_type("Witchy Woods"),
+            WitchyWoodsEntrance.man_basement_to_man_cave: self.can_climb_on_ladder_type("Witchy Woods"),
+            WitchyWoodsEntrance.man_basement_exit_left_to_right: self.can_triple_jump() | self.can_climb_on_ladder_type("Witchy Woods"),
+            WitchyWoodsEntrance.man_basement_exit_right_to_left: self.can_triple_jump() | self.can_climb_on_ladder_type("Witchy Woods"),
+            WitchyWoodsEntrance.caves_exit_to_man_basement_exit_left: self.goblin_cave_start() | self.can_bounce_on_honey_type("Witchy Woods"), # If you start here with no block no locations
+            WitchyWoodsEntrance.goblin_stairwell_lower_to_goblin_stairwell_mid: self.can_climb_on_ladder_type("Witchy Woods"),
+            WitchyWoodsEntrance.goblin_stairwell_mid_to_goblin_stairwell_upper: self.can_double_jump() | Has(Upgrade.demon_wings) | self.can_roll(),
+            WitchyWoodsEntrance.goblin_stairwell_upper_to_goblin_tower_exit: self.can_triple_jump() | (self.can_bounce_on_honey_type("Witchy Woods") & self.can_climb_on_ladder_type("Witchy Woods")),
             WitchyWoodsEntrance.fairy_ruins_to_spirit_city_bridge: Has(Unlock.crystal_block),
             WitchyWoodsEntrance.spirit_city_bridge_to_fairy_ruins: Has(Unlock.crystal_block),
             WitchyWoodsEntrance.man_cave_entrance_to_man_cave: self.can_present_gender("Male"),
-            WitchyWoodsEntrance.goblin_stairwell_to_goblin_tower_exit: self.can_double_jump() | self.can_roll() | Has(Upgrade.demon_wings),
             WitchyWoodsEntrance.tall_chasm_to_small_cavern: (Has(Upgrade.bewitched_bubble) & self.can_double_jump()) |
                                                                           (self.can_present_gender("Female") & self.can_triple_jump() &
                                                                            Has(Upgrade.demon_wings)),
+            WitchyWoodsEntrance.fort_to_tall_chasm: (self.can_triple_jump() | self.can_climb_on_ladder_type("Witchy Woods")) & self.can_bounce_on_honey_type("Witchy Woods)"),
             WitchyWoodsEntrance.ramp_to_cave_heart: self.can_double_jump(),
+            WitchyWoodsEntrance.horseshoe_to_ramp: self.can_triple_jump() | self.can_bounce_on_honey_type("Witchy Woods"),
             WitchyWoodsEntrance.goblin_boss_entrance_to_goblin_queen: Has(Key.goblin_queen) & Has(Upgrade.peachy_peach),
+            WitchyWoodsEntrance.caves_exit_to_climb: Has(QuestEventItem.queen_defeat), # If honey block shuffle is on you could go this way and fall down instead of needing them.
 
             # Spirit City
+            SpiritCityEntrance.city_entrance_to_cc_entrance: self.can_bounce_on_honey_type("Spirit City"),
             SpiritCityEntrance.shopping_district_to_bathroom_male: Has(Upgrade.bewitched_bubble),
             SpiritCityEntrance.shopping_district_to_bathroom_female: Has(Upgrade.bewitched_bubble),
             SpiritCityEntrance.shopping_district_to_cabaret_cafe: Has(QuestEventItem.rover_1) &
@@ -124,7 +144,7 @@ class FlipwitchRules:
             GhostCastleEntrance.four_gardens_to_secret: self.can_triple_jump(),
             GhostCastleEntrance.ghost_stairwell_lower_to_ghost_stairwell_mid: Has(Upgrade.bewitched_bubble) |
                                                                                             (self.can_present_gender("Male") &
-                                                                                             self.can_triple_jump()),
+                                                                                             Has(Upgrade.angel_feathers)),
             GhostCastleEntrance.ghost_stairwell_mid_to_small_hallway: Has(Upgrade.bewitched_bubble),
             GhostCastleEntrance.small_hallway_to_ghost_stairwell_mid: Has(Upgrade.bewitched_bubble),
             GhostCastleEntrance.large_hall_bottom_to_large_hall_top: self.can_double_jump(),
@@ -325,7 +345,7 @@ class FlipwitchRules:
             QuestEventLocation.belle_1: Has(QuestItem.cowbell),
 
             # Spirit City
-            SpiritCity.toilet_coin: self.can_triple_jump() | (self.can_double_jump() & Has(Upgrade.demon_wings)),
+            SpiritCity.toilet_coin: Has(Upgrade.angel_feathers) | (self.can_double_jump() & Has(Upgrade.demon_wings)),
             SpiritCity.cabaret_cherry_key: Has(QuestEventItem.belle_2_b),
             SpiritCity.shop_roof: self.can_double_jump(),
             SpiritCity.cemetery: Has(Upgrade.mermaid_scale) & Has(Unlock.goblin_crystal_block),
@@ -413,8 +433,8 @@ class FlipwitchRules:
                                                               Upgrade.demon_wings))),
             GhostCastle.elf: Has(Upgrade.bewitched_bubble) | self.can_move_horizontally_enough(),
             GhostCastle.elf_chest: self.can_triple_jump() | (self.can_present_gender("Male") &
-                                                                                 self.can_double_jump() &
-                                                                                 Has(Upgrade.demon_wings)),
+                                                             (Has(Upgrade.angel_feathers) |
+                                                              (self.can_normal_double_jump() & Has(Upgrade.demon_wings)))),
             GhostCastle.across_boss: self.can_triple_jump() | (self.can_double_jump() & Has(Upgrade.demon_wings)),
             GhostCastle.behind_vines: self.can_double_jump(),
             Potsanity.gc_large_gardens_1: self.can_double_jump(),
@@ -667,6 +687,12 @@ class FlipwitchRules:
             shuffle_double_jump_rule = False_
         return shuffle_double_jump_rule() | Has(Upgrade.rose_ribbon) | Has(Upgrade.angel_feathers)
 
+    def can_normal_double_jump(self) -> Rule[Any]:
+        shuffle_double_jump_rule = True_
+        if self.world.options.shuffle_double_jump:
+            shuffle_double_jump_rule = False_
+        return shuffle_double_jump_rule() | Has(Upgrade.rose_ribbon)
+
     def can_triple_jump(self) -> Rule[Any]:
         shuffle_double_jump_rule = True_
         if self.world.options.shuffle_double_jump:
@@ -690,6 +716,18 @@ class FlipwitchRules:
             return Has(costume) & self.can_present_gender("Male")
         else:
             return Has(costume) & self.can_present_gender("Female")
+
+    def can_bounce_on_honey_type(self, honey_type: str) -> Rule[Any]:
+        base_rule = True_
+        if "Honey Blocks" in self.world.options.object_rando.value:
+            base_rule = False_
+        return base_rule() | Has(honey_type + " Honey Blocks")
+
+    def can_climb_on_ladder_type(self, ladder_type: str) -> Rule[Any]:
+        base_rule = True_
+        if "Ladders" in self.world.options.object_rando.value:
+            base_rule = False_
+        return base_rule() | Has(ladder_type + " Ladders")
 
     def can_present_gender(self, gender: str) -> Rule[Any]:
         is_male = False_

@@ -45,7 +45,7 @@ witchy_woods_locations = [
     create_location(witchy_woods_location_start + 6, WitchyWoods.hidden_coin_early_chest, WitchyWoodsRegion.male_laser_secret),
     create_location(witchy_woods_location_start + 7, WitchyWoods.hidden_chest_mimic, WitchyWoodsRegion.mimic_room),
     create_location(witchy_woods_location_start + 8, WitchyWoods.rundown_chest, WitchyWoodsRegion.rundown_house),
-    create_location(witchy_woods_location_start + 9, WitchyWoods.past_man_cave, WitchyWoodsRegion.man_basement_exit),
+    create_location(witchy_woods_location_start + 9, WitchyWoods.past_man_cave, WitchyWoodsRegion.man_basement_exit_right),
     create_location(witchy_woods_location_start + 10, WitchyWoods.bomb, WitchyWoodsRegion.caves_entrance),
     create_location(witchy_woods_location_start + 11, WitchyWoods.hidden_alcove, WitchyWoodsRegion.cavern_stairs),
     create_location(witchy_woods_location_start + 12, WitchyWoods.flip_platform, WitchyWoodsRegion.ladder_room),
@@ -66,6 +66,8 @@ spirit_town_locations = [
     create_location(spirit_town_location_start + 5, SpiritCity.banana, SpiritCityRegion.banana_room),
     create_location(spirit_town_location_start + 6, SpiritCity.green_house, SpiritCityRegion.green_house),
     create_location(spirit_town_location_start + 7, SpiritCity.lone_house, SpiritCityRegion.floating_home_interior),
+    create_location(spirit_town_location_start + 8, SpiritCity.cabaret_girl_chest, SpiritCityRegion.cabaret_witch_toilet),
+    create_location(spirit_town_location_start + 9, SpiritCity.cabaret_vip_chest, SpiritCityRegion.viproom_cabaret, Costume.bunny),
 ]
 
 shady_sewers_location_start = 60
@@ -298,14 +300,12 @@ quest_locations = [
     create_location(quest_location_start + 37, Quest.priest, SpiritCityRegion.cult_hall_right, Trap.nothing),
     create_location(quest_location_start + 38, Quest.goblin_stud, WitchyWoodsRegion.caves_climb, Trap.nothing),
     create_location(quest_location_start + 39, WitchyWoods.rundown_outside_chest, WitchyWoodsRegion.goblin_tower_exit, QuestItem.cowbell),
-    create_location(quest_location_start + 40, WitchyWoods.red_wine, WitchyWoodsRegion.goblin_camp_bottom, QuestItem.red_wine),
+    create_location(quest_location_start + 40, WitchyWoods.red_wine, WitchyWoodsRegion.goblin_camp_first_floor, QuestItem.red_wine),
     create_location(quest_location_start + 41, WitchyWoods.goblin_apartment, WitchyWoodsRegion.ex_bf, QuestItem.gobliana_luggage),
     create_location(quest_location_start + 42, WitchyWoods.man_cave, WitchyWoodsRegion.man_cave, QuestItem.business_card),
     create_location(quest_location_start + 43, WitchyWoods.goblin_headshot, WitchyWoodsRegion.model_cavern, QuestItem.goblin_headshot),
-    create_location(quest_location_start + 44, SpiritCity.cabaret_girl_chest, SpiritCityRegion.cabaret_witch_toilet, Coin.loose_change),
     create_location(quest_location_start + 45, SpiritCity.cabaret_delicious_milk, SpiritCityRegion.cabaret_cafe, QuestItem.delicious_milk),
     create_location(quest_location_start + 46, SpiritCity.cabaret_cherry_key, SpiritCityRegion.cabaret_cafe, QuestItem.cherry_key),
-    create_location(quest_location_start + 47, SpiritCity.cabaret_vip_chest, SpiritCityRegion.viproom_cabaret, Costume.bunny),
     create_location(quest_location_start + 48, SpiritCity.apartment_key, SpiritCityRegion.goblin_office, QuestItem.goblin_apartment),
     create_location(quest_location_start + 49, SpiritCity.password, SpiritCityRegion.shady_alley, QuestItem.mono_password),
     create_location(quest_location_start + 50, SpiritCity.fungal_key, SpiritCityRegion.pig_mansion_lobby, QuestItem.fungal),
@@ -401,7 +401,7 @@ coin_locations = [
     create_location(coin_location_start + 4, WitchyWoods.secret_alcove, WitchyWoodsRegion.secret_room),
     create_location(coin_location_start + 5, WitchyWoods.post_fight, WitchyWoodsRegion.caves_climb),
     create_location(coin_location_start + 6, WitchyWoods.hidden_spring, WitchyWoodsRegion.fairy_secret),
-    create_location(coin_location_start + 7, WitchyWoods.before_fairy, WitchyWoodsRegion.goblin_stairwell),
+    create_location(coin_location_start + 7, WitchyWoods.before_fairy, WitchyWoodsRegion.goblin_stairwell_mid),
     create_location(coin_location_start + 8, SpiritCity.toilet_coin, SpiritCityRegion.shopping_district),
     create_location(coin_location_start + 9, SpiritCity.alley, SpiritCityRegion.shady_alley),
     create_location(coin_location_start + 10, SpiritCity.home_1, SpiritCityRegion.ohone_house),
@@ -463,8 +463,8 @@ warp_locations = [
 
 pot_location_start = 750
 pot_locations = [
-    create_location(pot_location_start + 1, Potsanity.ww_goblin_start_1, WitchyWoodsRegion.goblin_camp_start),
-    create_location(pot_location_start + 2, Potsanity.ww_goblin_start_2, WitchyWoodsRegion.goblin_camp_start),
+    create_location(pot_location_start + 1, Potsanity.ww_goblin_start_1, WitchyWoodsRegion.goblin_camp_fifth_floor),
+    create_location(pot_location_start + 2, Potsanity.ww_goblin_start_2, WitchyWoodsRegion.goblin_camp_fifth_floor),
     create_location(pot_location_start + 3, Potsanity.ww_goblin_tower_1, WitchyWoodsRegion.goblin_tower),
     create_location(pot_location_start + 4, Potsanity.ww_goblin_tower_2, WitchyWoodsRegion.goblin_tower),
     create_location(pot_location_start + 5, Potsanity.ww_goblin_tower_3, WitchyWoodsRegion.goblin_tower),
@@ -619,9 +619,9 @@ pot_locations = [
     create_location(pot_location_start + 148, Potsanity.uu_diving_1, UmiUmiRegion.diving),
     create_location(pot_location_start + 149, Potsanity.uu_diving_2, UmiUmiRegion.diving),
 
-    create_location(pot_location_start + 150, Potsanity.ww_goblin_camp_lower_1, WitchyWoodsRegion.goblin_camp_bottom),
-    create_location(pot_location_start + 151, Potsanity.ww_goblin_camp_lower_2, WitchyWoodsRegion.goblin_camp_bottom),
-    create_location(pot_location_start + 152, Potsanity.ww_goblin_camp_lower_3, WitchyWoodsRegion.goblin_camp_bottom),
+    create_location(pot_location_start + 150, Potsanity.ww_goblin_camp_lower_1, WitchyWoodsRegion.goblin_camp_first_floor),
+    create_location(pot_location_start + 151, Potsanity.ww_goblin_camp_lower_2, WitchyWoodsRegion.goblin_camp_first_floor),
+    create_location(pot_location_start + 152, Potsanity.ww_goblin_camp_lower_3, WitchyWoodsRegion.goblin_camp_first_floor),
     create_location(pot_location_start + 153, Potsanity.jg_green_stairwell_3, JigokuRegion.green_stairwell),
 
 ]
