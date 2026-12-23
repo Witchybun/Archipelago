@@ -5,8 +5,10 @@ from BaseClasses import ItemClassification, Item
 from typing import Dict, List, Union, Protocol, Tuple
 
 from worlds.flipwitch import FlipwitchOptions
-from worlds.flipwitch.data.items import FlipwitchItemData, all_items, base_items, gacha_items, filler_items, shop_items, quest_items, warp_items
-from worlds.flipwitch.strings.items import Coin, Upgrade, GoalItem, QuestItem, Custom, hint_base_items, Warp
+from worlds.flipwitch.data.items import FlipwitchItemData, all_items, base_items, gacha_items, filler_items, shop_items, \
+    quest_items, warp_items
+from worlds.flipwitch.strings.items import Coin, Upgrade, GoalItem, QuestItem, Custom, hint_base_items, Warp, \
+    HoneyBlock, Ladder
 
 logger = logging.getLogger(__name__)
 
@@ -52,6 +54,8 @@ def create_flipwitch_items(item_factory: FlipwitchItemFactory, options: Flipwitc
     create_quest_items(item_factory, options, hints_lookup, items)
     create_warp_items(item_factory, options, items)
     create_extra_movement_items(item_factory, options, items)
+    create_honey_blocks(item_factory, options, items)
+    create_ladders(item_factory, options, items)
     return items
 
 
@@ -185,6 +189,19 @@ def create_extra_movement_items(item_factory: FlipwitchItemFactory, options: Fli
         items.append(item_factory(Upgrade.orb_of_avoidance))
     return items
 
+def create_honey_blocks(item_factory: FlipwitchItemFactory, options: FlipwitchOptions, items: List[Item]):
+    if "Honey Blocks" not in options.object_rando.value:
+        return items
+    for item in HoneyBlock.all:
+        items.append(item_factory(item))
+    return items
+
+def create_ladders(item_factory: FlipwitchItemFactory, options: FlipwitchOptions, items: List[Item]):
+    if "Ladders" not in options.object_rando.value:
+        return items
+    for item in Ladder.all:
+        items.append(item_factory(item))
+    return items
 
 def create_filler(item_factory: FlipwitchItemFactory, random: Random, filler_slots: int, items: List[Item]):
     if filler_slots == 0:

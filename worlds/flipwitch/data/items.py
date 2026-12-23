@@ -2,7 +2,8 @@ from dataclasses import dataclass
 from typing import List
 from BaseClasses import ItemClassification
 
-from ..strings.items import QuestItem, Upgrade, Coin, GachaItem, Unlock, Key, Costume, Power, Warp, GoalItem, Accessory, Custom, Trap
+from ..strings.items import QuestItem, Upgrade, Coin, GachaItem, Unlock, Key, Costume, Power, Warp, GoalItem, Accessory, \
+    Custom, Trap, HoneyBlock, Ladder
 
 
 @dataclass(frozen=True)
@@ -232,9 +233,27 @@ trap_items = [
 
 honey_item_id = 320
 honey_items = [
-    create_item(ITEM_CODE_START + honey_item_id + 1, )
+    create_item(ITEM_CODE_START + honey_item_id + 1, HoneyBlock.witchy, ItemClassification.progression),
+    create_item(ITEM_CODE_START + honey_item_id + 2, HoneyBlock.spirit_city, ItemClassification.progression),
+    create_item(ITEM_CODE_START + honey_item_id + 3, HoneyBlock.ghost_castle, ItemClassification.progression),
+    create_item(ITEM_CODE_START + honey_item_id + 4, HoneyBlock.jigoku, ItemClassification.progression),
+    create_item(ITEM_CODE_START + honey_item_id + 5, HoneyBlock.fungal, ItemClassification.progression),
+    create_item(ITEM_CODE_START + honey_item_id + 6, HoneyBlock.tengoku, ItemClassification.progression),
+    create_item(ITEM_CODE_START + honey_item_id + 7, HoneyBlock.umi, ItemClassification.progression),
+    create_item(ITEM_CODE_START + honey_item_id + 8, HoneyBlock.chaos, ItemClassification.progression),
 ]
 
+ladder_item_id = 330
+ladders = [
+    create_item(ITEM_CODE_START + ladder_item_id + 1, Ladder.witchy, ItemClassification.progression),
+    create_item(ITEM_CODE_START + ladder_item_id + 2, Ladder.spirit_city, ItemClassification.progression),
+    create_item(ITEM_CODE_START + ladder_item_id + 3, Ladder.ghost_castle, ItemClassification.progression),
+    create_item(ITEM_CODE_START + ladder_item_id + 4, Ladder.jigoku, ItemClassification.progression),
+    create_item(ITEM_CODE_START + ladder_item_id + 5, Ladder.fungal, ItemClassification.progression),
+    create_item(ITEM_CODE_START + ladder_item_id + 6, Ladder.tengoku, ItemClassification.progression),
+    create_item(ITEM_CODE_START + ladder_item_id + 7, Ladder.umi, ItemClassification.progression),
+    create_item(ITEM_CODE_START + ladder_item_id + 8, Ladder.chaos, ItemClassification.progression),
+]
 
 item_name_to_item = {item.name: item for item in all_items}
 
