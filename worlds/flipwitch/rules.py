@@ -210,7 +210,7 @@ class FlipwitchRules:
             JigokuEntrance.anthill_top_to_multi_story_top: self.can_triple_jump() | Has(Upgrade.demon_wings),
             JigokuEntrance.anthill_top_to_the_mound: self.can_climb_on_ladder_type(ObjectArea.jigoku),
             JigokuEntrance.small_vertical_to_evil_room: (self.can_roll() | self.can_double_jump() | Has(Upgrade.demon_wings)) & self.can_bounce_on_honey_type(ObjectArea.jigoku),
-            JigokuEntrance.tall_ruins_top_to_lava_jump_bottom: self.can_double_jump(),
+            JigokuEntrance.tall_ruins_top_to_lava_jump_bottom: self.can_double_jump() & self.can_climb_on_ladder_type(ObjectArea.jigoku),
             JigokuEntrance.neon_ruins_to_ruins_hall: self.can_triple_jump() | (Has(Upgrade.bewitched_bubble) & self.can_bounce_on_honey_type(ObjectArea.jigoku)),
             JigokuEntrance.ruins_hall_to_tall_ruins_mid: Has(Key.collapsed_temple),
             JigokuEntrance.tall_ruins_mid_to_multi_story_mid: self.can_double_jump(),
