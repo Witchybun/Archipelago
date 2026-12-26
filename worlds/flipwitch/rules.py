@@ -274,6 +274,7 @@ class FlipwitchRules:
             FungalForestEntrance.ladder_hall_to_pink_mushrooms: self.can_climb_on_ladder_type(ObjectArea.fungal) | self.can_triple_jump(),
             FungalForestEntrance.mushroom_cellar_to_jump_room: self.can_double_jump(),
             FungalForestEntrance.mushroom_bridges_to_mushroom_tower_lower: self.can_bounce_on_honey_type(ObjectArea.fungal),
+            FungalForestEntrance.mushroom_bridges_to_ladder_hall: self.can_bounce_on_honey_type(ObjectArea.fungal),
             FungalForestEntrance.jump_room_to_mushroom_cellar: self.can_triple_jump(),
             FungalForestEntrance.mushroom_tower_lower_to_upper: self.can_climb_on_ladder_type(ObjectArea.fungal),
             FungalForestEntrance.end_to_mushroom_bridges: self.can_triple_jump() | (self.can_bounce_on_honey_type(ObjectArea.fungal) & self.can_climb_on_ladder_type(ObjectArea.fungal)),
