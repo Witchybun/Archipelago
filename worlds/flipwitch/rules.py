@@ -246,8 +246,8 @@ class FlipwitchRules:
                                                                    self.can_triple_jump()),
             FungalForestEntrance.platform_to_large_room: self.can_climb_on_ladder_type(ObjectArea.fungal),
             # Honestly the honey rule can possibly be removed, but you need it for both paths theoretically.  Also its just nice cause the trick would blow to do from the top anyway.
-            FungalForestEntrance.vertical_junction_to_cute_hall: self.can_triple_jump() | (self.can_bounce_on_honey_type(ObjectArea.fungal) & self.can_double_jump() & Has(Upgrade.demon_wings)),
-            FungalForestEntrance.cute_hall_to_vertical_junction: Has(Upgrade.demon_wings) | self.can_double_jump(),
+            FungalForestEntrance.vertical_junction_lower_to_cute_hall: self.can_triple_jump() | (self.can_bounce_on_honey_type(ObjectArea.fungal) & self.can_double_jump() & Has(Upgrade.demon_wings)),
+            FungalForestEntrance.cute_hall_to_vertical_junction_lower: Has(Upgrade.demon_wings) | self.can_double_jump(),
             FungalForestEntrance.plummet_to_moving_platforms: (self.can_double_jump() & Has(Upgrade.bewitched_bubble)) | (self.slime_start() & self.can_bounce_on_honey_type(ObjectArea.fungal)),
             FungalForestEntrance.mushroom_alter_to_on_top: self.can_present_gender("Female") & (Has(Upgrade.bewitched_bubble) | (Has(Upgrade.demon_wings) & self.can_triple_jump())),
             FungalForestEntrance.mushroom_alter_to_circle_back: self.can_double_jump() | self.can_roll() | Has(Upgrade.demon_wings),
