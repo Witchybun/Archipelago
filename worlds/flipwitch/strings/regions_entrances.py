@@ -661,7 +661,7 @@ class SpiritCityEntrance:
     cemetery_b_to_cemetery_a = "SpC: Cemetery B to Cemetery A"
     cemetery_a_to_cemetery_b = "SpC: Cemetery A to Cemetery B"
     cemetery_a_to_double_laser_tomb = "SpC: Cemetery A to Double Laser Tomb"
-    cemetery_a_to_waterfall_tomb = "SpC: Cemetery A to Waterfall Tomb"
+    park_to_waterfall_tomb = "SpC: Park to Waterfall Tomb"
     cemetery_a_to_park = "SpC: Cemetery A to Park"
     park_to_cemetery_a = "SpC: Park to Cemetery A"
     park_to_city_stairwell_mid = "SpC: Park to City Stairwell Mid"
